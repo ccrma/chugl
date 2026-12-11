@@ -59,6 +59,11 @@ text.size(.2);
 // set text
 text.text("drag and drop files here!");
 
+GText clickable_link --> GG.scene();
+clickable_link.size(.2);
+clickable_link.text("click me to open chuck.stanford.edu");
+clickable_link.posY(1);
+
 // window mode text
 false => int wait_on_input;
 GText window_mode --> GG.scene();
@@ -145,6 +150,7 @@ fun void contentScaleCallback() {
 float elapsed_time;
 // an array for getting dragged-and-dropped filepaths
 GWindow.files() @=> string files[];
+
 // render loop
 while (true)
 {
@@ -182,6 +188,15 @@ while (true)
         }
         // set the text to be displayed
         text.text(newly_dropped_files);
+    }
+
+    // check if url is clicked
+    GG.camera().screenCoordToWorldPos(GWindow.mousePos(), GG.camera().posZ()) => vec3 mouse_pos;
+    if (mouse_pos.x > -2 && mouse_pos.x < 2 && mouse_pos.y > .8 && mouse_pos.y < 1.2) {
+        clickable_link.color(Color.DARKBLUE);
+        if (GWindow.mouseLeftDown()) GWindow.url("chuck.stanford.edu");
+    } else {
+        clickable_link.color(Color.WHITE);
     }
 
     // '1' to enter fullscreen

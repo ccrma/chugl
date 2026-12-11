@@ -1994,6 +1994,10 @@ CK_DLL_MFUN(gmesh_set_mat)
     SG_Mesh* mesh = GET_MESH(SELF);
     SG_Material* mat
       = ck_mat ? SG_GetMaterial(OBJ_MEMBER_UINT(ck_mat, component_offset_id)) : NULL;
+
+    // no change, do nothing
+    if (mat && mat->id == mesh->_mat_id) return;
+
     SG_Mesh::setMaterial(mesh, mat);
     CQ_PushCommand_MeshUpdate(mesh);
 }
@@ -2012,6 +2016,10 @@ CK_DLL_MFUN(gmesh_set_geo)
     SG_Mesh* mesh = GET_MESH(SELF);
     SG_Geometry* geo
       = ck_geo ? SG_GetGeometry(OBJ_MEMBER_UINT(ck_geo, component_offset_id)) : NULL;
+
+    // no change, do nothing
+    if (geo && geo->id == mesh->_geo_id) return;
+
     SG_Mesh::setGeometry(mesh, geo);
     CQ_PushCommand_MeshUpdate(mesh);
 }
@@ -2026,6 +2034,14 @@ CK_DLL_MFUN(gmesh_set_mat_and_geo)
       = ck_geo ? SG_GetGeometry(OBJ_MEMBER_UINT(ck_geo, component_offset_id)) : NULL;
     SG_Material* mat
       = ck_mat ? SG_GetMaterial(OBJ_MEMBER_UINT(ck_mat, component_offset_id)) : NULL;
+
+    // no change, do nothing
+    if (
+        geo && geo->id == mesh->_geo_id
+        &&
+        mat && mat->id == mesh->_mat_id
+    ) return;
+
     SG_Mesh::setGeometry(mesh, geo);
     SG_Mesh::setMaterial(mesh, mat);
     CQ_PushCommand_MeshUpdate(mesh);

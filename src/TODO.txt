@@ -1,14 +1,11 @@
 TODO
 
-for 0.3.2 
+for 0.3.3 
 - update GG.scene() docs
-- pico8 persisitent save/read API (will use for tunnel game)
-  - then Ben can add equiv to webchugl API, using the same 
-  persistent storage that pico8 uses
-    - https://www.lexaloffle.com/bbs/?tid=49833
-    - for web prob want to use indexedDB 
-    - https://emscripten.org/docs/api_reference/Filesystem-API.html#filesystem-api-idbfs 
 - GOrbitCamera expose phi/theta/radius getters and setters
+- BUGFIX: pad material.setUniform(vec3[]).
+  - wgsl expects vec3s to be padded to 16 bytes, aka a vec4.
+  - do this padding on graphics thread
 
 BUG: GText.characters doesn't account for spaces
 - try adding operator overloading for +, +=> etc to UI_ types
@@ -207,6 +204,7 @@ Basic WGSL parsing resources
   - Godot
   - ThreeJS
   - BabylonJS
+  - pixiJS 3d
 - Engine Frameworks/Libraries
   - Sokol
   - SDL
@@ -272,6 +270,9 @@ I think the move for now is to manually apply gamma curve in post-process, and d
   
 === Lighting and Shadows ========================
 
+point light tutorial:
+- https://roblouie.com/article/1219/the-making-of-the-13th-floor-js13k-2024/
+
 - remember to add and test inv normal matrix for correct shading on meshes with non-uniform or negative scale
   - see: https://www.scratchapixel.com/lessons/3d-basic-rendering/transforming-objects-using-matrices/using-4x4-matrices-transform-objects-3D.html
 - add spotlight and new pointlight attenuation factor to PBRMaterial shader
@@ -287,11 +288,6 @@ Resources
 - tojidev webgpu cascaded shadow maps
 
 Note: depthBias cannot be set for point or line topologies. Do the shadow bias in the shader instead?
-
-SpotLight shadows
-- fov = 2 * theta_max
-- aspect = 1
-- use comparison sampler
 
 remember: need to be able to specify a shadowCaster *independent* of a light source
   - maybe add light.disable?

@@ -3,7 +3,9 @@
 ## 0.3.2 (alpha)
 - bugfixes:
   - fixed segfault in GLines.positions(vec2[], int). Thanks Ben for reporting
-- Chudata: persistent storage (e.g. for game saves)
+- Chudata: persistent storage (e.g. for game saves). Works with WebChuGL too via IndexedDB  API (thanks Ben)
+- added `GWindow.url(string)` to open a url in the default browser. implemented for windows, macos, web.
+  - if someone wants to help with linux, lmk!
 - new examples
   - rendergraph/hud.ck
   - rendergraph/rendertexture.ck

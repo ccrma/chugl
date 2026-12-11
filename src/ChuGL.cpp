@@ -49,7 +49,6 @@
 #include "ulib_video.cpp"
 #include "ulib_assloader.cpp"
 
-
 // vendor
 #include <sokol/sokol_time.h>
 #include <tinyfiledialogs/tinyfiledialogs.h>
@@ -1000,6 +999,7 @@ CK_DLL_SFUN(chugl_stats)
 
 // ============================================================================
 // Chudata Impl
+// inspired by https://rxi.github.io/a_simple_serialization_system.html
 // ============================================================================
 
 enum ChudataType : u8 {
@@ -1103,7 +1103,6 @@ struct Chudata {
 		fread(data, 1, filesize, file);
 		fclose(file);
 
-		// TODO replace memcpy with safe_read fn
 		int cur = 0;
 		while (cur < filesize) {
 			// read array index

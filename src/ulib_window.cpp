@@ -28,6 +28,7 @@
 #include "ulib_helper.h"
 #include <GLFW/glfw3.h>
 #include <chuck/chugin.h>
+#include "core/openurl.h"
 
 struct SG_Window {
     float opacity   = 1.0;
@@ -165,6 +166,9 @@ CK_DLL_SFUN(gamepad_get_button_pressed);
 CK_DLL_SFUN(gamepad_get_button_down);
 CK_DLL_SFUN(gamepad_get_button_released);
 CK_DLL_SFUN(gamepad_get_axis);
+
+// open url
+CK_DLL_SFUN(gwindow_openurl);
 
 void ulib_window_query(Chuck_DL_Query* QUERY)
 {
@@ -1015,6 +1019,14 @@ void ulib_window_query(Chuck_DL_Query* QUERY)
       "before refreshing. if `timeout` == 0, the window will wait indefinitely. "
       "Useful for editing tools or other apps that are mostly static");
 
+    SFUN(gwindow_openurl, "int", "url");
+    ARG("string", "url");
+    DOC_FUNC(
+        "open the url in the default browser. supported on windows, macos, and web. "
+        "urls should be prefixed with http:// or https://. "
+        "if not, a default prefix of https:// will be appended"
+    );
+
     END_CLASS(); // GWindow
 
     { // Gamepad
@@ -1711,4 +1723,28 @@ CK_DLL_SFUN(gamepad_get_axis)
     }
 
     RETURN->v_float = CHUGL_Gamepads[gp_id].axes[axis_id];
+}
+
+CK_DLL_SFUN(gwindow_openurl) { 
+    bool new_url = false;
+    const char* ck_url = API->object->str(GET_NEXT_STRING(ARGS));
+    char* url = (char*) ck_url;
+
+    // check prefix
+    if (strncmp(ck_url, "http", strlen("http")) != 0) {
+        new_url = true;
+        size_t newsize = strlen(url) + strlen("https://") + 1;
+        url = ALLOCATE_BYTES(char, newsize);
+        snprintf(url, newsize, "https://%s", ck_url);
+    }
+
+    if (openurl(url)) {
+        RETURN->v_int = 1;
+    } else {
+        log_error("GG.url(%s) failed", url);
+    }
+
+    if (new_url) {
+        FREE(url);
+    }
 }
